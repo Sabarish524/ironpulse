@@ -1,0 +1,949 @@
+# Professional Gym Frontend Website (Single HTML File)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON PULSE FITNESS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#ff4d00;
+    border-radius:10px;
+}
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,0.5);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav{
+    width:90%;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 0;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+    color:#ff4d00;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:2px;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:#ff4d00;
+    transition:0.4s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.7)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+    padding:120px 20px 80px;
+}
+
+.hero-content{
+    max-width:950px;
+    animation:fadeIn 1.5s ease;
+}
+
+.hero-content h1{
+    font-size:6rem;
+    font-family:'Oswald',sans-serif;
+    line-height:1.1;
+    margin-bottom:20px;
+    text-transform:uppercase;
+}
+
+.hero-content h1 span{
+    color:#ff4d00;
+}
+
+.hero-content p{
+    color:#ddd;
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff4d00,#ff7b00);
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(255,77,0,0.3);
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+.btn-outline{
+    padding:16px 40px;
+    border-radius:50px;
+    border:2px solid #ff4d00;
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-outline:hover{
+    background:#ff4d00;
+}
+
+.stats{
+    width:90%;
+    margin:auto;
+    margin-top:-70px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    position:relative;
+    z-index:10;
+}
+
+.stat-card{
+    background:#111;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.4s;
+}
+
+.stat-card:hover{
+    transform:translateY(-10px);
+    border-color:#ff4d00;
+}
+
+.stat-card h2{
+    color:#ff4d00;
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+section{
+    padding:110px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:3.5rem;
+    font-family:'Oswald',sans-serif;
+    margin-bottom:15px;
+}
+
+.section-title span{
+    color:#ff4d00;
+}
+
+.section-title p{
+    color:#aaa;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:60px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+.about-content h3{
+    font-size:3rem;
+    margin-bottom:25px;
+    font-family:'Oswald',sans-serif;
+}
+
+.about-content p{
+    color:#bbb;
+    line-height:2;
+    margin-bottom:20px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.feature-card{
+    background:#111;
+    border-radius:25px;
+    padding:40px 30px;
+    transition:0.5s;
+    border:1px solid rgba(255,255,255,0.06);
+    position:relative;
+    overflow:hidden;
+}
+
+.feature-card::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,rgba(255,77,0,0.15),transparent);
+    top:-100%;
+    left:0;
+    transition:0.5s;
+}
+
+.feature-card:hover::before{
+    top:0;
+}
+
+.feature-card:hover{
+    transform:translateY(-12px);
+    border-color:#ff4d00;
+}
+
+.feature-card h3{
+    margin:20px 0;
+    font-size:1.7rem;
+}
+
+.feature-card p{
+    color:#bbb;
+    line-height:1.9;
+}
+
+.icon{
+    font-size:3rem;
+}
+
+.programs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.program-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:30px;
+    height:450px;
+}
+
+.program-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.6s;
+}
+
+.program-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,0.95),rgba(0,0,0,0.2));
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:35px;
+}
+
+.program-card:hover img{
+    transform:scale(1.1);
+}
+
+.program-overlay h3{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.program-overlay p{
+    color:#ddd;
+    line-height:1.8;
+}
+
+.pricing{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.price-card{
+    background:#111;
+    padding:45px 35px;
+    border-radius:30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.06);
+    transition:0.4s;
+    position:relative;
+}
+
+.price-card.popular{
+    border:2px solid #ff4d00;
+    transform:scale(1.05);
+}
+
+.tag{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:#ff4d00;
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:0.8rem;
+    font-weight:600;
+}
+
+.price-card:hover{
+    transform:translateY(-10px);
+}
+
+.price-card h3{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.price{
+    font-size:4rem;
+    color:#ff4d00;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.price-card ul{
+    list-style:none;
+    margin-bottom:30px;
+}
+
+.price-card ul li{
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    color:#bbb;
+}
+
+.trainers{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.trainer-card{
+    background:#111;
+    border-radius:30px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.trainer-card:hover{
+    transform:translateY(-10px);
+}
+
+.trainer-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.trainer-content{
+    padding:25px;
+    text-align:center;
+}
+
+.trainer-content h3{
+    margin-bottom:8px;
+}
+
+.trainer-content p{
+    color:#ff4d00;
+}
+
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.testimonial-card{
+    background:#111;
+    padding:40px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,0.06);
+    transition:0.4s;
+}
+
+.testimonial-card:hover{
+    border-color:#ff4d00;
+}
+
+.testimonial-card p{
+    color:#ccc;
+    line-height:2;
+}
+
+.testimonial-card h4{
+    margin-top:20px;
+    color:#ff4d00;
+}
+
+.contact{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.contact-form{
+    background:#111;
+    padding:45px;
+    border-radius:30px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:18px;
+    margin-bottom:20px;
+    background:#1c1c1c;
+    border:none;
+    border-radius:15px;
+    color:white;
+    font-size:1rem;
+}
+
+.contact-form textarea{
+    resize:none;
+    height:150px;
+}
+
+.contact-info h3{
+    font-size:3rem;
+    margin-bottom:20px;
+    font-family:'Oswald',sans-serif;
+}
+
+.contact-info p{
+    color:#bbb;
+    line-height:2;
+    margin-bottom:15px;
+}
+
+footer{
+    background:#0a0a0a;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer h2{
+    color:#ff4d00;
+    margin-bottom:10px;
+    font-family:'Oswald',sans-serif;
+}
+
+.scroll-top{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:#ff4d00;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3rem;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(255,77,0,0.4);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:900px){
+
+.hero-content h1{
+    font-size:4rem;
+}
+
+.nav-links{
+    gap:15px;
+    font-size:0.9rem;
+}
+
+.section-title h2{
+    font-size:2.5rem;
+}
+
+.about-content h3,
+.contact-info h3{
+    font-size:2.2rem;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-content h1{
+    font-size:3rem;
+}
+
+.hero-buttons{
+    flex-direction:column;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">IRON PULSE</div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#programs">Programs</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Transform Your <span>Body</span> & Mind</h1>
+
+<p>
+Experience elite fitness training, modern equipment, personal coaching, and luxury gym aesthetics in a powerful professional fitness environment.
+</p>
+
+<div class="hero-buttons">
+<a href="#pricing" class="btn">Join Now</a>
+<a href="#programs" class="btn-outline">Explore Programs</a>
+</div>
+</div>
+</section>
+
+<div class="stats">
+
+<div class="stat-card">
+<h2>10K+</h2>
+<p>Active Members</p>
+</div>
+
+<div class="stat-card">
+<h2>50+</h2>
+<p>Expert Trainers</p>
+</div>
+
+<div class="stat-card">
+<h2>24/7</h2>
+<p>Gym Access</p>
+</div>
+
+<div class="stat-card">
+<h2>100%</h2>
+<p>Transformation Support</p>
+</div>
+
+</div>
+
+<section id="about">
+<div class="section-title">
+<h2>About <span>Us</span></h2>
+<p>Premium gym experience designed with advanced UI aesthetics and luxury fitness atmosphere.</p>
+</div>
+
+<div class="about">
+
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1974&auto=format&fit=crop" alt="Gym Image">
+
+<div class="about-content">
+<h3>Elite Fitness Training Center</h3>
+
+<p>
+IRON PULSE FITNESS is a modern professional gym website frontend designed for final year project presentation. It combines luxury UI/UX, smooth animations, advanced layouts, and responsive fitness sections.
+</p>
+
+<p>
+The gym includes bodybuilding programs, cardio zones, personal trainers, yoga sessions, strength workouts, and high-end equipment with futuristic design.
+</p>
+
+<a href="#features" class="btn">Discover More</a>
+</div>
+
+</div>
+</section>
+
+<section id="features">
+<div class="section-title">
+<h2>Gym <span>Features</span></h2>
+<p>Professional gym services and advanced training experience.</p>
+</div>
+
+<div class="features">
+
+<div class="feature-card">
+<div class="icon">🏋️</div>
+<h3>Strength Training</h3>
+<p>Professional strength workouts with advanced equipment and guided training sessions.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🔥</div>
+<h3>Fat Burn Programs</h3>
+<p>High intensity cardio and weight-loss programs for fast body transformation.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🥗</div>
+<h3>Nutrition Plans</h3>
+<p>Customized meal plans and diet consultation from certified fitness experts.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🧘</div>
+<h3>Yoga & Flexibility</h3>
+<p>Relaxing yoga and flexibility training to improve balance and mental focus.</p>
+</div>
+
+</div>
+</section>
+
+<section id="programs">
+<div class="section-title">
+<h2>Fitness <span>Programs</span></h2>
+<p>Choose professional workout programs tailored for every fitness goal.</p>
+</div>
+
+<div class="programs">
+
+<div class="program-card">
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1974&auto=format&fit=crop" alt="Workout">
+<div class="program-overlay">
+<h3>Body Building</h3>
+<p>Muscle gain and professional bodybuilding training with expert guidance.</p>
+</div>
+</div>
+
+<div class="program-card">
+<img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1974&auto=format&fit=crop" alt="Cardio">
+<div class="program-overlay">
+<h3>Cardio Fitness</h3>
+<p>Burn calories and improve stamina with high-energy cardio sessions.</p>
+</div>
+</div>
+
+<div class="program-card">
+<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1974&auto=format&fit=crop" alt="Crossfit">
+<div class="program-overlay">
+<h3>CrossFit Training</h3>
+<p>Intense functional workouts to increase strength and endurance.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="pricing">
+<div class="section-title">
+<h2>Membership <span>Plans</span></h2>
+<p>Affordable premium fitness packages for all members.</p>
+</div>
+
+<div class="pricing">
+
+<div class="price-card">
+<h3>Basic</h3>
+<div class="price">₹999</div>
+<ul>
+<li>Gym Access</li>
+<li>Basic Equipment</li>
+<li>Locker Facility</li>
+<li>Free Consultation</li>
+</ul>
+<button class="btn">Get Started</button>
+</div>
+
+<div class="price-card popular">
+<div class="tag">POPULAR</div>
+<h3>Premium</h3>
+<div class="price">₹2999</div>
+<ul>
+<li>24/7 Access</li>
+<li>Personal Trainer</li>
+<li>Diet Plans</li>
+<li>Cardio + Yoga</li>
+</ul>
+<button class="btn">Join Premium</button>
+</div>
+
+<div class="price-card">
+<h3>Elite</h3>
+<div class="price">₹5999</div>
+<ul>
+<li>VIP Training</li>
+<li>Exclusive Sessions</li>
+<li>Advanced Coaching</li>
+<li>Transformation Support</li>
+</ul>
+<button class="btn">Become Elite</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<h2>Expert <span>Trainers</span></h2>
+<p>Meet our certified professional fitness coaches.</p>
+</div>
+
+<div class="trainers">
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=1974&auto=format&fit=crop" alt="Trainer">
+<div class="trainer-content">
+<h3>Rahul Sharma</h3>
+<p>Strength Coach</p>
+</div>
+</div>
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1604480133435-25b86862d276?q=80&w=1974&auto=format&fit=crop" alt="Trainer">
+<div class="trainer-content">
+<h3>Priya Fitness</h3>
+<p>Yoga Trainer</p>
+</div>
+</div>
+
+<div class="trainer-card">
+<img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=1974&auto=format&fit=crop" alt="Trainer">
+<div class="trainer-content">
+<h3>Arjun Kumar</h3>
+<p>CrossFit Expert</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-title">
+<h2>Client <span>Reviews</span></h2>
+<p>Success stories from our transformed members.</p>
+</div>
+
+<div class="testimonials">
+
+<div class="testimonial-card">
+<p>
+“The UI design and fitness atmosphere are extremely professional. This gym website looks futuristic and premium.”
+</p>
+<h4>— Vikram</h4>
+</div>
+
+<div class="testimonial-card">
+<p>
+“Excellent animations, responsive design, and powerful gym theme. Perfect for a final year project.”
+</p>
+<h4>— Keerthi</h4>
+</div>
+
+<div class="testimonial-card">
+<p>
+“The aesthetic orange-black theme and smooth UX make this website look industry-level professional.”
+</p>
+<h4>— Harish</h4>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<div class="section-title">
+<h2>Contact <span>Us</span></h2>
+<p>Start your fitness transformation journey today.</p>
+</div>
+
+<div class="contact">
+
+<div class="contact-form">
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Email Address">
+<input type="text" placeholder="Phone Number">
+<textarea placeholder="Your Message"></textarea>
+<button class="btn">Send Message</button>
+</div>
+
+<div class="contact-info">
+<h3>IRON PULSE FITNESS</h3>
+
+<p>
+Modern professional gym with advanced fitness infrastructure, certified trainers, and aesthetic workout spaces.
+</p>
+
+<p><strong>📍 Location:</strong> Chennai, Tamil Nadu</p>
+<p><strong>📞 Phone:</strong> +91 98765 43210</p>
+<p><strong>📧 Email:</strong> ironpulse@gmail.com</p>
+<p><strong>⏰ Timing:</strong> Open 24/7</p>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+<h2>IRON PULSE FITNESS</h2>
+<p>© 2026 All Rights Reserved | Professional Final Year Frontend Project</p>
+</footer>
+
+<div class="scroll-top" onclick="scrollTopPage()">↑</div>
+
+<script>
+
+function scrollTopPage(){
+window.scrollTo({
+    top:0,
+    behavior:'smooth'
+});
+}
+
+const cards = document.querySelectorAll('.feature-card,.price-card,.trainer-card,.testimonial-card,.program-card');
+
+cards.forEach(card=>{
+card.style.opacity='0';
+card.style.transform='translateY(50px)';
+card.style.transition='0.7s ease';
+});
+
+window.addEventListener('scroll',()=>{
+cards.forEach(card=>{
+let top = card.getBoundingClientRect().top;
+
+if(top < window.innerHeight - 80){
+    card.style.opacity='1';
+    card.style.transform='translateY(0)';
+}
+});
+});
+
+</script>
+
+</body>
+</html>
+```
+
+# How To Run
+
+1. Open VS Code
+2. Create a file named `index.html`
+3. Paste the full code
+4. Save the file
+5. Install Live Server Extension
+6. Right Click → Open With Live Server
+
+Your professional aesthetic gym website frontend will run perfectly.
